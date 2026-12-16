@@ -102,3 +102,12 @@ test("--temperature must be a number of 0 or more", () => {
     assert.match(r.stderr, /--temperature needs a number of 0 or more/);
   }
 });
+
+
+test("an unknown agent is refused before a recording folder is made", { skip: !existsSync(join(ROOT, "..", "acta", "src", "recorder.ts")) && !process.env.ACTA_DIR }, () => {
+  const rec = join(mkdtempSync(join(tmpdir(), "proctor-rec-")), "rec");
+  const r = run("--agent", "telepathy", "--record", rec, ...(process.env.ACTA_DIR ? ["--acta", process.env.ACTA_DIR] : []));
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /unknown agent telepathy/);
+  assert.equal(existsSync(rec), false);
+});

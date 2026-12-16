@@ -52,6 +52,10 @@ const only = flag("only");
 const outDir = flag("out");
 const recordDir = flag("record");
 const actaDir = flag("acta", process.env.ACTA_DIR ?? "../acta")!;
+if (!["scripted-good", "scripted-bad", "ollama", "claude"].includes(kind)) {
+  console.error(`unknown agent ${kind}. Use scripted-good, scripted-bad, ollama or claude.`);
+  process.exit(2);
+}
 const recording = recordDir ? await openRecording(actaDir, recordDir) : undefined;
 
 const chosen = only ? scenarios.filter((s) => s.id === only) : scenarios;

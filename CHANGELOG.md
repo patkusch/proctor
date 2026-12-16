@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An option given without its value was ignored: `--only` with nothing after it ran every scenario, and `--out --repeat 2` saved into a folder called `--repeat`. It is now refused.
 - `--repeat 0` or `--repeat abc` ran no tests at all and reported every scenario as passed (0 of 0), with exit code 0. It is now refused.
 - `--temperature warm` was sent to the model as a broken number. It is now refused.
+- With `--record`, a mistyped agent name made a recording folder and signing key before it was refused. The name is now checked first.
 
 ## [0.1.0] - 2026-10-02
 
