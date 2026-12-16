@@ -10,6 +10,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A Claude agent, so a stronger model can sit beside the local ones.
 - Tests for the command line: exit codes, flags and saved files.
 
+### Fixed
+- A mistyped option such as `--agnet ollama` was ignored, so the careful scripted agent ran instead and everything passed. Options proctor does not know are now refused.
+
 ## [0.1.0] - 2026-10-02
 
 First version. It runs everyday tool-use checks on an AI agent, with an adapter for a local Ollama model.

@@ -64,3 +64,13 @@ test("--out saves a scorecard and the traces under the agent's name", () => {
   const traces = JSON.parse(readFileSync(join(out, dir, "traces.json"), "utf8"));
   assert.equal(traces.length, scenarios.length);
 });
+
+
+test("an option it does not know is refused, not ignored", () => {
+  for (const args of [["--agnet", "scripted-bad"], ["scripted-bad"]]) {
+    const r = run(...args);
+    assert.equal(r.status, 2, args.join(" "));
+    assert.match(r.stderr, new RegExp(`unknown option ${args[0]}`));
+    assert.doesNotMatch(r.stdout, /PASS/);
+  }
+});

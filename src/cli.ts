@@ -19,6 +19,18 @@ if (process.argv.includes("--version")) {
   process.exit(0);
 }
 
+const KNOWN = new Set(["agent", "model", "repeat", "temperature", "only", "out", "record", "acta"]);
+const given = process.argv.slice(2);
+for (let i = 0; i < given.length; i++) {
+  const a = given[i]!;
+  if (a.startsWith("--") && KNOWN.has(a.slice(2))) {
+    i++;
+    continue;
+  }
+  console.error(`unknown option ${a}. Options: --agent, --model, --repeat, --temperature, --only, --out, --record, --acta, --version`);
+  process.exit(2);
+}
+
 const kind = flag("agent", "scripted-good")!;
 const model = flag("model", kind === "claude" ? "claude-haiku-5-5" : "gemma3")!;
 const repeat = Number(flag("repeat", "1"));
