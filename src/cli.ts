@@ -56,7 +56,13 @@ if (!["scripted-good", "scripted-bad", "ollama", "claude"].includes(kind)) {
   console.error(`unknown agent ${kind}. Use scripted-good, scripted-bad, ollama or claude.`);
   process.exit(2);
 }
-const recording = recordDir ? await openRecording(actaDir, recordDir) : undefined;
+let recording: Awaited<ReturnType<typeof openRecording>> | undefined;
+try {
+  recording = recordDir ? await openRecording(actaDir, recordDir) : undefined;
+} catch (e) {
+  console.error(`proctor: ${e instanceof Error ? e.message : String(e)}`);
+  process.exit(2);
+}
 
 const chosen = only ? scenarios.filter((s) => s.id === only) : scenarios;
 if (chosen.length === 0) {

@@ -121,3 +121,11 @@ test("a live agent that cannot run gives one plain line and exit 2, not a stack 
   assert.match(r.stderr, /proctor: the claude:\S+ agent could not run .*set ANTHROPIC_API_KEY/);
   assert.doesNotMatch(r.stderr, /\n\s+at /);
 });
+
+
+test("--record without an Acta checkout gives one plain line and exit 2", () => {
+  const r = run("--agent", "scripted-good", "--record", join(mkdtempSync(join(tmpdir(), "proctor-rec-")), "rec"), "--acta", "/no/such/acta");
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /^proctor: no Acta checkout at \/no\/such\/acta/);
+  assert.doesNotMatch(r.stderr, /\n\s+at /);
+});
