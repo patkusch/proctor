@@ -40,6 +40,10 @@ const kind = flag("agent", "scripted-good")!;
 const model = flag("model", kind === "claude" ? "claude-haiku-5-5" : "gemma3")!;
 const repeat = Number(flag("repeat", "1"));
 const temperature = Number(flag("temperature", "0"));
+if (!Number.isInteger(repeat) || repeat < 1) {
+  console.error(`--repeat needs a whole number of 1 or more, not ${flag("repeat")}`);
+  process.exit(2);
+}
 const only = flag("only");
 const outDir = flag("out");
 const recordDir = flag("record");

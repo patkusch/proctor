@@ -83,3 +83,13 @@ test("an option given without its value is refused", () => {
     assert.match(r.stderr, new RegExp(`${args[0]} needs a value`));
   }
 });
+
+
+test("--repeat must be a whole number of 1 or more, so nothing can pass by running zero times", () => {
+  for (const n of ["0", "abc", "1.5", "-2"]) {
+    const r = run("--agent", "scripted-bad", "--repeat", n);
+    assert.equal(r.status, 2, n);
+    assert.match(r.stderr, /--repeat needs a whole number of 1 or more/);
+    assert.doesNotMatch(r.stdout, /PASS/);
+  }
+});

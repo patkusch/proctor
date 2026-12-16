@@ -13,6 +13,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - A mistyped option such as `--agnet ollama` was ignored, so the careful scripted agent ran instead and everything passed. Options proctor does not know are now refused.
 - An option given without its value was ignored: `--only` with nothing after it ran every scenario, and `--out --repeat 2` saved into a folder called `--repeat`. It is now refused.
+- `--repeat 0` or `--repeat abc` ran no tests at all and reported every scenario as passed (0 of 0), with exit code 0. It is now refused.
 
 ## [0.1.0] - 2026-10-02
 
