@@ -18,6 +18,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - With `--record`, a mistyped agent name made a recording folder and signing key before it was refused. The name is now checked first.
 - When a live agent could not run (no API key, Ollama not started), proctor crashed with a stack trace and exit code 1, the code for "a scenario failed". It now prints one line and exits with 2.
 - `--record` without an Acta checkout crashed with a stack trace. It now says where it looked, with exit code 2.
+- `compare` on a folder that does not exist, or with a broken `traces.json`, crashed with a stack trace. It now names the folder or file, with exit code 2.
 
 ## [0.1.0] - 2026-10-02
 

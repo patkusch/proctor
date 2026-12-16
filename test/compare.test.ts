@@ -28,3 +28,12 @@ test("one column per saved run, with pass, fail, mixed and not-run told apart", 
 test("a folder with no saved runs says so", () => {
   assert.match(compare(mkdtempSync(join(tmpdir(), "proctor-empty-"))), /No saved runs/);
 });
+
+
+test("a missing folder or a broken saved run is named, not a crash", () => {
+  assert.throws(() => compare("/no/such/runs"), /no folder called \/no\/such\/runs/);
+  const root = mkdtempSync(join(tmpdir(), "proctor-bad-"));
+  mkdirSync(join(root, "x"));
+  writeFileSync(join(root, "x", "traces.json"), "{not json");
+  assert.throws(() => compare(root), /could not read .*x\/traces\.json/);
+});
