@@ -93,3 +93,12 @@ test("--repeat must be a whole number of 1 or more, so nothing can pass by runni
     assert.doesNotMatch(r.stdout, /PASS/);
   }
 });
+
+
+test("--temperature must be a number of 0 or more", () => {
+  for (const t of ["warm", "-1"]) {
+    const r = run("--agent", "scripted-good", "--temperature", t);
+    assert.equal(r.status, 2, t);
+    assert.match(r.stderr, /--temperature needs a number of 0 or more/);
+  }
+});
