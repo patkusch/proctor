@@ -111,3 +111,13 @@ test("an unknown agent is refused before a recording folder is made", { skip: !e
   assert.match(r.stderr, /unknown agent telepathy/);
   assert.equal(existsSync(rec), false);
 });
+
+
+test("a live agent that cannot run gives one plain line and exit 2, not a stack trace", () => {
+  const r = spawnSync(process.execPath, ["src/cli.ts", "--agent", "claude", "--only", scenarios[0]!.id], {
+    cwd: ROOT, encoding: "utf8", timeout: 60_000, env: { ...process.env, ANTHROPIC_API_KEY: "" },
+  });
+  assert.equal(r.status, 2);
+  assert.match(r.stderr, /proctor: the claude:\S+ agent could not run .*set ANTHROPIC_API_KEY/);
+  assert.doesNotMatch(r.stderr, /\n\s+at /);
+});

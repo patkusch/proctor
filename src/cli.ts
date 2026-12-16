@@ -81,10 +81,17 @@ for (const scenario of chosen) {
       process.exit(2);
     }
     const session = recording?.session(label, scenario.id, i + 1);
+    let failure: string | undefined;
     try {
       runs.push(await runScenario(agent, scenario, session));
+    } catch (e) {
+      failure = e instanceof Error ? e.message : String(e);
     } finally {
       session?.close();
+    }
+    if (failure !== undefined) {
+      console.error(`proctor: the ${label} agent could not run ${scenario.id}: ${failure}`);
+      process.exit(2);
     }
   }
   scored.push({ scenario, runs });
