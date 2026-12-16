@@ -24,6 +24,11 @@ const given = process.argv.slice(2);
 for (let i = 0; i < given.length; i++) {
   const a = given[i]!;
   if (a.startsWith("--") && KNOWN.has(a.slice(2))) {
+    const value = given[i + 1];
+    if (value === undefined || value.startsWith("--")) {
+      console.error(`${a} needs a value`);
+      process.exit(2);
+    }
     i++;
     continue;
   }

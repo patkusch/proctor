@@ -74,3 +74,12 @@ test("an option it does not know is refused, not ignored", () => {
     assert.doesNotMatch(r.stdout, /PASS/);
   }
 });
+
+
+test("an option given without its value is refused", () => {
+  for (const args of [["--only"], ["--out", "--repeat", "2"]]) {
+    const r = run("--agent", "scripted-good", ...args);
+    assert.equal(r.status, 2, args.join(" "));
+    assert.match(r.stderr, new RegExp(`${args[0]} needs a value`));
+  }
+});
